@@ -1,0 +1,4 @@
+interface:
+  display_name: "Build FastAPI Services"
+  short_description: "Build standard production FastAPI services"
+  default_prompt: "Use $build-fastapi-services to build or extend this production FastAPI service."

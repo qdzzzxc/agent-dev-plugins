@@ -1,0 +1,78 @@
+# Фрагмент docker compose для нагрузочного теста (скилл load-test-services).
+# Вставь сервисы в локальный compose проекта. Профиль tools: `up` их не запускает.
+#
+#   docker compose -f deploy/docker-compose.local.yml run --build --rm loadtest
+#   docker compose -f deploy/docker-compose.local.yml run --rm loadtest --clients 1 8 32 64 --duration 30
+#   docker compose -f deploy/docker-compose.local.yml run --rm --no-deps --entrypoint cat \
+#     loadtest /reports/load_report.json > reports/load_report.json
+#   docker compose -f deploy/docker-compose.local.yml stop loadtest-server
+#
+# Нужен Linux с cgroup v2 (Docker Desktop на macOS/Windows не подходит для замера ресурсов).
+
+services:
+  loadtest-server:
+    profiles: ["tools"]
+    build: &build
+      context: ..
+      dockerfile: Dockerfile
+    image: my-service:loadtest-local            # TODO: имя образа
+    # Лимиты = планируемый limit пода. Иначе замер покажет ресурсы машины, а не пода.
+    cpus: ${LOADTEST_CPUS:-1}
+    mem_limit: ${LOADTEST_MEMORY:-1g}
+    environment:
+      # TODO: детерминированные данные и записанные ответы/заглушки внешних сервисов
+      APP_DATA_DIR: /data
+    volumes:
+      - loadtest-data:/data
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "http://localhost:8000/health"]   # TODO
+      interval: 2s
+      timeout: 2s
+      retries: 30
+    # GPU-сервис: раскомментируй и укажи то же число GPU, что попросишь для пода.
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           device_ids: ["0"]
+    #           capabilities: [gpu]
+
+  loadtest:
+    profiles: ["tools"]
+    build: *build
+    image: my-service:loadtest-local
+    entrypoint:
+      - python
+      - -m
+      - scripts.load_test
+      - --base-url
+      - http://localhost:8000                  # TODO: порт; генератор в сети сервера
+      - --server-pid
+      - "1"                                    # главный процесс сервера в общем PID namespace
+      - --out
+      - /reports/load_report.json
+    command: ["--clients", "1", "8", "32", "--duration", "30"]
+    depends_on:
+      loadtest-server:
+        condition: service_healthy
+    pid: "service:loadtest-server"             # видим потоки и /proc сервера
+    network_mode: "service:loadtest-server"    # сервер доступен как localhost
+    cgroup: host                               # видим путь cgroup сервера
+    volumes:
+      - /sys/fs/cgroup:/host-cgroup:ro         # счётчики cgroup v2 хоста
+      - loadtest-reports:/reports
+      - loadtest-data:/data/measured:ro        # размер данных сервера (du)
+    # GPU-сервис: генератору нужен только nvidia-smi (capability utility), не вычисления.
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           device_ids: ["0"]
+    #           capabilities: [utility]
+    # и в command добавь: "--gpu-ids", "0"
+
+volumes:
+  loadtest-data:
+  loadtest-reports:

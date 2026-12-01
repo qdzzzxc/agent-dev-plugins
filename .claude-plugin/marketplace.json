@@ -1,0 +1,41 @@
+{
+  "name": "ml-team",
+  "description": "Каталог плагинов ML-команды для Claude Code.",
+  "owner": {
+    "name": "ML Team"
+  },
+  "plugins": [
+    {
+      "name": "team-skills",
+      "source": "./plugins/team-skills",
+      "displayName": "ML Team Skills (всё сразу)",
+      "description": "Мета-плагин: ставит весь набор скиллов команды одной командой. Своих скиллов не содержит.",
+      "category": "development",
+      "tags": ["meta", "bundle"]
+    },
+    {
+      "name": "python-core",
+      "source": "./plugins/python-core",
+      "displayName": "Python Core",
+      "description": "База для любого Python-репозитория: конвенции Python 3.12+, качество кода и Git-процесс.",
+      "category": "development",
+      "tags": ["python", "quality", "ruff", "mypy", "pre-commit", "git"]
+    },
+    {
+      "name": "python-service",
+      "source": "./plugins/python-service",
+      "displayName": "Python Service Delivery",
+      "description": "Путь сервиса в прод: FastAPI, Docker и Compose, GitLab CI, наблюдаемость, безопасность, нагрузочный тест.",
+      "category": "development",
+      "tags": ["fastapi", "docker", "gitlab-ci", "observability", "security", "load-testing"]
+    },
+    {
+      "name": "ml-pipelines",
+      "source": "./plugins/ml-pipelines",
+      "displayName": "ML Pipelines",
+      "description": "ML- и LLM-системы и оркестрация данных: инференс, RAG, оценки, Prefect 3.",
+      "category": "development",
+      "tags": ["ml", "llm", "rag", "prefect", "etl"]
+    }
+  ]
+}

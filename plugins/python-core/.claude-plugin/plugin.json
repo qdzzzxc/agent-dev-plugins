@@ -1,0 +1,9 @@
+{
+  "name": "python-core",
+  "displayName": "Python Core",
+  "description": "База для любого Python-репозитория команды: конвенции Python 3.12+, качество кода (Ruff, mypy, pre-commit) и Git-процесс с версионированием.",
+  "author": {
+    "name": "ML Team"
+  },
+  "keywords": ["python", "quality", "ruff", "mypy", "pre-commit", "git", "semver"]
+}

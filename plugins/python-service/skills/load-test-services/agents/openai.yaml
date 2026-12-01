@@ -1,0 +1,4 @@
+interface:
+  display_name: "Load Test Services"
+  short_description: "Load test services and size pod resources from measurements"
+  default_prompt: "Use $load-test-services to load test this service and prepare a resource request."

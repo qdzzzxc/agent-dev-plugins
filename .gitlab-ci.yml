@@ -1,0 +1,23 @@
+stages:
+  - validate
+
+validate:structure:
+  stage: validate
+  image: python:3.12-slim
+  script:
+    - python3 scripts/validate.py
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+test:assets:
+  stage: validate
+  image: python:3.12-slim
+  variables:
+    PYTHONDONTWRITEBYTECODE: "1"
+  script:
+    - pip install --quiet pytest httpx
+    - python3 -m pytest -q -p no:cacheprovider tests
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH

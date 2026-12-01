@@ -1,0 +1,4 @@
+interface:
+  display_name: "Build Prefect Flows"
+  short_description: "Build production Prefect flows"
+  default_prompt: "Use $build-prefect-flows to build or extend this Prefect flow and its deployments."

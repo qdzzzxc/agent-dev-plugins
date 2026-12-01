@@ -1,0 +1,10 @@
+{
+  "name": "team-skills",
+  "displayName": "ML Team Skills (всё сразу)",
+  "description": "Мета-плагин: ставит весь набор скиллов команды одной командой. Своих скиллов не содержит.",
+  "author": {
+    "name": "ML Team"
+  },
+  "keywords": ["meta", "bundle"],
+  "dependencies": ["python-core", "python-service", "ml-pipelines"]
+}

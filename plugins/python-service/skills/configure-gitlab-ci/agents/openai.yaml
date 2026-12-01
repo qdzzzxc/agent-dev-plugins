@@ -1,0 +1,4 @@
+interface:
+  display_name: "Configure GitLab CI"
+  short_description: "Configure centralized GitLab CI templates"
+  default_prompt: "Use $configure-gitlab-ci to configure the documented GitLab CI workflow for this project."

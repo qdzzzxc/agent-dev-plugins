@@ -1,0 +1,10 @@
+{
+  "name": "python-service",
+  "displayName": "Python Service Delivery",
+  "description": "Всё, что нужно, чтобы Python-сервис доехал до прода: FastAPI, Docker и Compose, GitLab CI, наблюдаемость, безопасность, нагрузочный тест и заявка на ресурсы.",
+  "author": {
+    "name": "ML Team"
+  },
+  "keywords": ["fastapi", "docker", "compose", "gitlab-ci", "observability", "opentelemetry", "security", "vault", "load-testing", "sizing", "gpu"],
+  "dependencies": ["python-core"]
+}

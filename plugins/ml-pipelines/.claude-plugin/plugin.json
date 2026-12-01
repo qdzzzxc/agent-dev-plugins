@@ -1,0 +1,10 @@
+{
+  "name": "ml-pipelines",
+  "displayName": "ML Pipelines",
+  "description": "ML- и LLM-системы и оркестрация данных: инференс, RAG, оценки, телеметрия моделей и Prefect 3.",
+  "author": {
+    "name": "ML Team"
+  },
+  "keywords": ["ml", "llm", "rag", "litellm", "prefect", "etl", "inference"],
+  "dependencies": ["python-core"]
+}

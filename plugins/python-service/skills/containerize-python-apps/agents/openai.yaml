@@ -1,0 +1,4 @@
+interface:
+  display_name: "Containerize Python Apps"
+  short_description: "Build secure Python container configurations"
+  default_prompt: "Use $containerize-python-apps to containerize this Python application."

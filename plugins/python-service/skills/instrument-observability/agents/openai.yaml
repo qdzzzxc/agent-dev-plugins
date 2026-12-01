@@ -1,0 +1,4 @@
+interface:
+  display_name: "Instrument Observability"
+  short_description: "Add production logs, traces, and metrics"
+  default_prompt: "Use $instrument-observability to add production telemetry to this service."

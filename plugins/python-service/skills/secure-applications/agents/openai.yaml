@@ -1,0 +1,4 @@
+interface:
+  display_name: "Secure Applications"
+  short_description: "Build and harden secure applications"
+  default_prompt: "Use $secure-applications to implement this application change with secure defaults."
